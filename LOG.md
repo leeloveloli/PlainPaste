@@ -16,7 +16,9 @@
 - 新增 .github/workflows/ci.yml：push / PR 时在 macOS 14 runner 自动
   构建 + lipo 校验 + 跑全套自检
 - 新增 MIT LICENSE；README 安装说明由本机绝对路径改为 clone 方式，
-  补"开源与贡献"一节；SelfTest 新增 2 条用例（私有类型保留、撤销还原变体）
+  补"开源与贡献"一节与"Markdown 标记不自动清理"边界说明；
+  SelfTest 新增 2 条用例（私有类型保留、撤销还原变体）
+- CI runner 标签 macos-14 已退役（首跑即被取消），改为 macos-latest
 
 **影响面**
 - 行为变化：净化后保留的非格式私有类型变多（修复了此前会被 clearContents 弄丢的缺陷）
