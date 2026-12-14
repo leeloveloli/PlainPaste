@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-selftest:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (universal binary)
+        run: bash build.sh
+
+      - name: Verify universal binary
+        run: lipo -info build/PlainPaste.app/Contents/MacOS/PlainPaste
+
+      - name: Selftest (35 checks, real pasteboard)
+        run: build/PlainPaste.app/Contents/MacOS/PlainPaste --selftest
